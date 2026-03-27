@@ -30,15 +30,42 @@ void addFirst(Music **head, char title[20], char artist[20], int time) {
     }
 }
 
+void addLast(Music **head, char title[20], char artist[20], int time) {
+    Music *newMusic = create(title, artist, time);
+    Music * last = NULL;
+
+    if (*head == NULL) {
+        *head = newMusic;
+    }else {
+        // find the last song
+        last = *head;
+        while (last->next!=NULL) {
+            last = last ->next;
+        }
+
+        last->next = newMusic;
+    }
+}
+
 
 void show(Music *playlist) {
-    Music *temp = playlist;
-    while (temp != NULL) {
-        printf("Title  %s: \n", temp->title);
-        printf("Artist %s: \n", temp->artist);
-        printf("Time   %d: \n", temp->time);
+    // Current song points to the head
+    Music *current = playlist;
+
+    while (current != NULL) {
+        printf("Title  %s: \n", current->title);
+        printf("Artist %s: \n", current->artist);
+        printf("Time   %d: \n", current->time);
         printf(" --- \n");
 
-        temp= temp->next;
+        // update current song
+        current= current->next;
     }
+}
+
+
+void freeList(Music **head) {
+
+
+
 }

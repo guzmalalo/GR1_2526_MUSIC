@@ -15,9 +15,10 @@ typedef struct music Music;
 Music* create(char title[20], char artist[20] , int time);
 // rajouter en tete
 void addFirst(Music **head,  char title[20], char artist[20] , int time);
-void addLast(Music **head,  char title[20], char artist[20] , int time);
-void freeList(Music **head);
 void show(Music* playlist);
+void addLast(Music **head,  char title[20], char artist[20] , int time);
+
+void freeList(Music **head);
 
 
 

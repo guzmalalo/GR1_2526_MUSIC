@@ -61,11 +61,33 @@ void show(Music *playlist) {
         // update current song
         current= current->next;
     }
+
+    printf(" Total time :%d", lengthPlaylist(playlist));
 }
 
 
 void freeList(Music **head) {
+    Music* current = NULL;
 
+    while (*head !=NULL) {
+        current = *head;
+        (*head) = (*head)->next;
+        free(current);
+    }
 
+    *head = NULL;
 
 }
+
+
+int lengthPlaylist(Music *head) {
+    int totalTime = 0;
+
+    while (head != NULL) {
+        totalTime += head->time;
+        head= head->next;
+    }
+
+    return totalTime;
+}
+

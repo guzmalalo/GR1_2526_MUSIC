@@ -13,5 +13,7 @@ int main(void) {
 
     show(playlist);
 
+    freeList(&playlist);
+
     return 0;
 }

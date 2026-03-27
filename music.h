@@ -1,0 +1,24 @@
+#ifndef MUSIC_H
+#define MUSIC_H
+
+// maillon / node / noued
+struct music {
+    char title[20];
+    char artist[20];
+    int  time;
+
+    struct music* next;
+};
+typedef struct music Music;
+
+// fonction pour creer une chanson de maniere dynamique(malloc)
+Music* create(char title[20], char artist[20] , int time);
+// rajouter en tete
+void addFirst(Music **head,  char title[20], char artist[20] , int time);
+void addLast(Music **head,  char title[20], char artist[20] , int time);
+void freeList(Music **head);
+void show(Music* playlist);
+
+
+
+#endif

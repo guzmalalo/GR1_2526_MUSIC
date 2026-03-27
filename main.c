@@ -1,0 +1,15 @@
+#include <stdio.h>
+
+#include "music.h"
+
+int main(void) {
+    Music * playlist= NULL;
+
+    addFirst(&playlist, "TNT", "ACDC", 200);
+    addFirst(&playlist, "Creep", "Radio Head", 220);
+    addFirst(&playlist, "Computer World", "Kraftwerk", 300);
+
+    show(playlist);
+
+    return 0;
+}

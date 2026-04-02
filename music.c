@@ -4,9 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-
 Music *create(char title[20], char artist[20], int time) {
-    // empty music
+    // Creation dynamique
     Music *newMusic = malloc(sizeof(Music));
 
     // initialisation
@@ -19,6 +18,7 @@ Music *create(char title[20], char artist[20], int time) {
     return newMusic;
 }
 
+// Ajout en tête
 void addFirst(Music **head, char title[20], char artist[20], int time) {
     Music *newMusic = create(title, artist, time);
 
@@ -30,17 +30,18 @@ void addFirst(Music **head, char title[20], char artist[20], int time) {
     }
 }
 
+// Ajout à la fin
 void addLast(Music **head, char title[20], char artist[20], int time) {
     Music *newMusic = create(title, artist, time);
-    Music * last = NULL;
+    Music *last = NULL;
 
     if (*head == NULL) {
         *head = newMusic;
-    }else {
+    } else {
         // find the last song
         last = *head;
-        while (last->next!=NULL) {
-            last = last ->next;
+        while (last->next != NULL) {
+            last = last->next;
         }
 
         last->next = newMusic;
@@ -59,35 +60,69 @@ void show(Music *playlist) {
         printf(" --- \n");
 
         // update current song
-        current= current->next;
+        current = current->next;
     }
 
-    printf(" Total time :%d", lengthPlaylist(playlist));
+    printf("> Total time :%d\n ", lengthPlaylist(playlist));
 }
 
 
-void freeList(Music **head) {
-    Music* current = NULL;
+void playNow(Music *playlist) {
+    int choice = 1;
+    Music *current = playlist;
 
-    while (*head !=NULL) {
+    if (current == NULL) {
+        printf("\nPlaylist vide ...\n");
+        return;
+    }
+
+    printf("\nLecture en cours...\n\n");
+
+    while (current != NULL && choice != 0) {
+        // affichage de la chanson
+        printf("> %s - %s (%d sec)\n", current->title, current->artist, current->time);
+        printf("1: Next | 0: Quit \n");
+        scanf("%d", &choice);
+
+        // choix
+        switch (choice) {
+            case 0:
+                printf("Lecture arrêtée\n");
+                break;
+            case 1:
+                current = current->next;
+                break;
+            default:
+                printf("Choix inconnu\n");
+        }
+    }
+
+    if (current == NULL) {
+        printf("\nFin de la playlist.\n");
+    }
+}
+
+// liberation de la liste chainée
+void freeList(Music **head) {
+    Music *current = NULL;
+
+    while (*head != NULL) {
         current = *head;
         (*head) = (*head)->next;
         free(current);
     }
 
     *head = NULL;
-
 }
 
-
+// dureé de la playlist (en secondes)
 int lengthPlaylist(Music *head) {
     int totalTime = 0;
 
     while (head != NULL) {
         totalTime += head->time;
-        head= head->next;
+        head = head->next;
     }
 
     return totalTime;
 }
-

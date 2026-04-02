@@ -3,16 +3,25 @@
 #include "music.h"
 
 int main(void) {
-    Music * playlist= NULL;
+    // tete de la liste chainée
+    Music *playlist = NULL;
 
-    addFirst(&playlist, "TNT", "ACDC", 200);
-    addFirst(&playlist, "Creep", "Radio Head", 220);
-    addLast(&playlist,"Waka Waka", "Shakira", 310);
-    addFirst(&playlist, "Computer World", "Kraftwerk", 300);
+    // Ajout en tête
+    addFirst(&playlist, "Computer Love", "Kraftwerk", 450);
+    addFirst(&playlist, "Digital Love", "Daft Punk", 300);
+    addFirst(&playlist, "Voyager", "Daft Punk", 225);
 
+    // Ajout à la fin
+    addLast(&playlist, "Computer World", "Kraftwerk", 330);
+    addLast(&playlist, "Algorithm", "Muse", 300);
 
+    // affichage de la playlist
     show(playlist);
 
+    // simulation de lecture
+    playNow(playlist);
+
+    // Liberation dynamique
     freeList(&playlist);
 
     return 0;
